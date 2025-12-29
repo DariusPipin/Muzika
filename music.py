@@ -6,11 +6,12 @@ import wave
 # Generate full piano note frequencies with rounding
 def generate_piano_notes():
     notes = {}
-    key_names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+    # Start from A to match the standard 88-key piano
+    key_names = ['A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#']
     for i in range(88):
-        octave = (i + 9) // 12
+        octave = (i + 9) // 12  # Correct octave numbering
         name = key_names[i % 12] + str(octave)
-        freq = 27.5 * 2 ** (i / 12)
+        freq = 27.5 * 2 ** (i / 12)  # A0 = 27.5 Hz, standard formula
         notes[name] = round(freq, 2)
     return notes
 
